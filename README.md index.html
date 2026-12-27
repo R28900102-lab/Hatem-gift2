@@ -1,0 +1,465 @@
+# Hatem-gift2
+Gift 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff3f8">
+<title>A Little Something for You ♡</title>
+
+<style>
+:root{
+  --pink:#d98eac;
+  --deep:#a85f7d;
+  --ink:#765767;
+  --paper:#fffafd;
+  --line:#edcbd9;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink);
+  background:linear-gradient(145deg,#fffafd,#fff0f6 55%,#fce3ed);
+}
+
+button{font:inherit}
+
+#intro{
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:28px;
+  position:relative;
+  z-index:2;
+}
+
+.intro-card{
+  max-width:560px;
+  width:100%;
+  padding:42px 24px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:#ffffffd9;
+  box-shadow:0 12px 40px #b77d9320;
+}
+
+.ribbon{
+  font-size:70px;
+  display:block;
+  animation:float 3s ease-in-out infinite;
+}
+
+h1{
+  font-size:clamp(2rem,7vw,3.1rem);
+  font-weight:normal;
+  margin:18px 0 12px;
+}
+
+.subtitle{
+  font-size:1.15rem;
+  line-height:1.7;
+  color:#a16f85;
+}
+
+.open-btn{
+  border:0;
+  border-radius:999px;
+  padding:15px 28px;
+  background:var(--pink);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 7px 20px #c27d9a38;
+}
+
+#gift{
+  display:none;
+  max-width:760px;
+  margin:0 auto;
+  padding:30px 18px 70px;
+  text-align:center;
+  position:relative;
+  z-index:2;
+}
+
+.gift-top{
+  font-size:80px;
+  margin:4px 0 12px;
+  animation:float 3s ease-in-out infinite;
+}
+
+.kicker{
+  color:#a8758b;
+  font-size:1.05rem;
+}
+
+.message{
+  margin:42px auto 30px;
+  padding:30px 25px;
+  border:1px solid #e9cbd7;
+  border-radius:30px;
+  background:#fff8fbdd;
+  box-shadow:0 8px 28px #b77d9312;
+  font-size:clamp(1.15rem,3.8vw,1.65rem);
+  line-height:1.85;
+  white-space:pre-line;
+}
+
+.song-title{
+  font-size:1.7rem;
+  font-style:italic;
+  color:#a45f7e;
+  margin:36px 0 16px;
+}
+
+.player{
+  padding:22px;
+  border:1px solid #e9cbd7;
+  border-radius:24px;
+  background:#fffafd;
+}
+
+.audio-wrap{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  justify-content:center;
+}
+
+.play-btn{
+  width:52px;
+  height:52px;
+  border:0;
+  border-radius:50%;
+  background:var(--pink);
+  color:#fff;
+  font-size:21px;
+}
+
+.progress{
+  flex:1;
+  height:7px;
+  border-radius:10px;
+  background:#efd9e2;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  width:0;
+  background:#d98eac;
+}
+
+.time{
+  font:13px Arial,sans-serif;
+  color:#a8758b;
+  min-width:82px;
+}
+
+.note{
+  font:0.9rem Arial,sans-serif;
+  color:#9b7b8a;
+  margin-top:13px;
+}
+
+.footer{
+  margin-top:36px;
+  font-size:1.1rem;
+  color:#a8758b;
+}
+
+.final-note{
+  margin:38px auto 0;
+  max-width:620px;
+  padding:22px;
+  border-radius:24px;
+  background:#ffffffa8;
+  border:1px solid #edcbd9;
+}
+
+.flake{
+  position:fixed;
+  top:-30px;
+  z-index:5;
+  pointer-events:none;
+  animation:fall linear forwards;
+  opacity:.72;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:.08;
+  }
+}
+
+@keyframes float{
+  50%{transform:translateY(-9px)}
+}
+
+#opening{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:#fff4f8ee;
+}
+
+.gift-box{
+  font-size:100px;
+}
+
+.opening-text{
+  margin-top:12px;
+  font-size:1.1rem;
+  color:#a16f85;
+}
+</style>
+</head>
+
+<body>
+
+<section id="intro">
+  <div class="intro-card">
+    <span class="ribbon">🎀💗</span>
+
+    <h1>Happy New Year, Hatem ♡</h1>
+
+    <p class="subtitle">
+      Wishing you a beautiful New Year filled with peace, joy,
+      and lovely surprises to remember me. ✨
+    </p>
+
+    <button class="open-btn" id="openGift">
+      Open your little gift ♡
+    </button>
+  </div>
+</section>
+
+<div id="opening">
+  <div>
+    <div class="gift-box">🎁</div>
+    <div class="opening-text">
+      A little surprise for you… ♡
+    </div>
+  </div>
+</div>
+
+<main id="gift">
+
+  <div class="gift-top">💗🎀</div>
+
+  <div class="kicker">
+    Some people arrive quietly, and leave a little light behind. ♡
+  </div>
+
+  <article class="message">
+I just wanted to remind you that you are one of the loveliest souls I’ve met this year.
+
+Even if we haven’t shared many moments face to face, somehow you’ve left me with memories I’ll keep close to my heart.
+
+I hope life is gentle with you and brings you every beautiful thing you deserve.
+
+And wherever life finds you, never lose that smile; it has a quiet way of making the world a little brighter. 🤍✨
+  </article>
+
+  <div class="song-title">
+    Our song ♡
+  </div>
+
+  <div class="player">
+
+    <div class="audio-wrap">
+
+      <button class="play-btn" id="playBtn">
+        ▶
+      </button>
+
+      <div class="progress" id="progress">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="time" id="time">
+        0:00 / 0:00
+      </div>
+
+    </div>
+
+    <audio id="song" preload="metadata">
+      <source src="our-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="note">
+      Press play to listen to your song. ♡
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Happy New Year! May this year be kind to you. 🤍❄️
+  </div>
+
+  <div class="final-note">
+    And this little gift was made especially for you. ♡✨
+  </div>
+
+</main>
+
+<script>
+
+const intro = document.getElementById("intro");
+const gift = document.getElementById("gift");
+const opening = document.getElementById("opening");
+
+document.getElementById("openGift").addEventListener("click",()=>{
+
+  opening.style.display="flex";
+
+  setTimeout(()=>{
+
+    opening.style.display="none";
+    intro.style.display="none";
+    gift.style.display="block";
+
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+
+  },1200);
+
+});
+
+
+const symbols=["❄","✧","❅","🌸"];
+
+function makeFlake(){
+
+  const el=document.createElement("span");
+
+  el.className="flake";
+
+  el.textContent=
+    symbols[Math.floor(Math.random()*symbols.length)];
+
+  el.style.left=Math.random()*100+"vw";
+
+  el.style.fontSize=
+    (12+Math.random()*17)+"px";
+
+  const duration=7+Math.random()*9;
+
+  el.style.animationDuration=
+    duration+"s";
+
+  document.body.appendChild(el);
+
+  setTimeout(()=>{
+    el.remove();
+  },duration*1000);
+
+}
+
+setInterval(makeFlake,500);
+
+
+const song=document.getElementById("song");
+const playBtn=document.getElementById("playBtn");
+const progress=document.getElementById("progress");
+const progressFill=document.getElementById("progressFill");
+const time=document.getElementById("time");
+
+
+function formatTime(seconds){
+
+  if(!Number.isFinite(seconds))
+    return "0:00";
+
+  const m=Math.floor(seconds/60);
+
+  const s=Math.floor(seconds%60)
+    .toString()
+    .padStart(2,"0");
+
+  return `${m}:${s}`;
+}
+
+
+song.addEventListener("loadedmetadata",()=>{
+
+  time.textContent=
+    `0:00 / ${formatTime(song.duration)}`;
+
+});
+
+
+playBtn.addEventListener("click",async()=>{
+
+  if(song.paused){
+
+    try{
+      await song.play();
+    }catch(e){}
+
+  }else{
+
+    song.pause();
+
+  }
+
+});
+
+
+song.addEventListener("play",()=>{
+  playBtn.textContent="❚❚";
+});
+
+
+song.addEventListener("pause",()=>{
+  playBtn.textContent="▶";
+});
+
+
+song.addEventListener("timeupdate",()=>{
+
+  const pct=song.duration
+    ? (song.currentTime/song.duration)*100
+    : 0;
+
+  progressFill.style.width=pct+"%";
+
+  time.textContent=
+    `${formatTime(song.currentTime)} / ${formatTime(song.duration)}`;
+
+});
+
+
+progress.addEventListener("click",(e)=>{
+
+  if(!song.duration)return;
+
+  const rect=
+    progress.getBoundingClientRect();
+
+  song.currentTime=
+    ((e.clientX-rect.left)/rect.width)
+    *song.duration;
+
+});
+
+</script>
+
+</body>
+</html>
